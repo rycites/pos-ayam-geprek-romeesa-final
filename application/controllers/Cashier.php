@@ -170,7 +170,12 @@ class Cashier extends CI_Controller {
         $cart_session = $this->session->userdata('cart');
 
         $uang_bayar        = $this->input->post('uang_bayar');
-        $nama_pemesan      = trim((string) $this->input->post('nama_pemesan', true));
+        $nama_pemesan      = mb_substr(
+            trim((string) $this->input->post('nama_pemesan', true)),
+            0,
+            80,
+            'UTF-8'
+        );
         $jenis_pesanan     = $this->input->post('jenis_pesanan');
         $nomor_meja        = trim((string) $this->input->post('nomor_meja', true));
         $metode_pembayaran = $this->input->post('metode_pembayaran') ?: 'Cash';
@@ -304,6 +309,7 @@ class Cashier extends CI_Controller {
             strcasecmp($metode_pembayaran, 'Cash') == 0
         ) {
 
+            $metode_pembayaran = 'Cash';
             $uang_bayar = (float)$uang_bayar;
 
             if ($uang_bayar < $total_bayar) {
@@ -322,6 +328,7 @@ class Cashier extends CI_Controller {
             strcasecmp($metode_pembayaran, 'QRIS') == 0
         ) {
 
+            $metode_pembayaran = 'QRIS';
             $uang_bayar = $total_bayar;
             $uang_kembalian = 0;
 
@@ -350,7 +357,11 @@ class Cashier extends CI_Controller {
                 'Takeaway (' . $nama_pemesan . ')';
         }
 
-        $no_faktur = 'INV-' . date('YmdHis') . '-' . mt_rand(100, 999);
+        do {
+            $no_faktur = 'INV-' . date('YmdHis') . '-' . mt_rand(1000, 9999);
+        } while (
+            $this->db->where('no_faktur', $no_faktur)->count_all_results('transaksi') > 0
+        );
 
         // =================================================
         // SIMPAN TRANSAKSI POS

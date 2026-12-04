@@ -29,12 +29,23 @@ class Pelanggan extends CI_Controller {
         return 'cart_pelanggan_' . (int)$no_meja;
     }
 
+    private function _meja_tersedia($no_meja)
+    {
+        return (bool) $this->db
+            ->where('id_meja', (int)$no_meja)
+            ->count_all_results('tbl_meja');
+    }
+
     // =====================================================
     // HALAMAN MENU PELANGGAN
     // =====================================================
     public function meja($no_meja = 1)
     {
         $no_meja = (int)$no_meja;
+
+        if (!$this->_meja_tersedia($no_meja)) {
+            show_404();
+        }
 
         $this->session->set_userdata('active_table', $no_meja);
 
@@ -198,6 +209,11 @@ class Pelanggan extends CI_Controller {
         }
 
         $no_meja  = (int)$no_meja;
+
+        if (!$this->_meja_tersedia($no_meja)) {
+            show_404();
+        }
+
         $cart_key = $this->cart_key($no_meja);
 
         $cart_session = $this->session->userdata($cart_key);
@@ -213,6 +229,8 @@ class Pelanggan extends CI_Controller {
         if ($nama_pelanggan === '') {
             $nama_pelanggan = 'Pelanggan';
         }
+
+        $nama_pelanggan = mb_substr($nama_pelanggan, 0, 60, 'UTF-8');
 
         if (!in_array($metode, ['Cash', 'QRIS'], TRUE)) {
             $metode = 'Cash';
@@ -303,7 +321,11 @@ class Pelanggan extends CI_Controller {
             return;
         }
 
-        $no_faktur = 'TRX-' . date('Ymd') . '-' . rand(100, 999);
+        do {
+            $no_faktur = 'TRX-' . date('YmdHis') . '-' . mt_rand(1000, 9999);
+        } while (
+            $this->db->where('no_faktur', $no_faktur)->count_all_results('transaksi') > 0
+        );
 
         $this->db->trans_begin();
 
@@ -318,7 +340,7 @@ class Pelanggan extends CI_Controller {
             'uang_kembalian'     => 0,
             'id_kasir'           => 0,
             'nomor_meja'         => 'Meja ' . $no_meja . ' (' . $nama_pelanggan . ')',
-            'jenis_pesanan'      => 'dine_in',
+            'jenis_pesanan'      => 'Dine-in',
             'status_bayar'       => 'pending',
             'metode_pembayaran' => $metode
         ];
@@ -546,6 +568,20 @@ class Pelanggan extends CI_Controller {
 
         // Jika transaksi tidak ditemukan
         if (!$transaksi) {
+            $this->session->unset_userdata($session_key);
+            delete_cookie($cookie_name, '', '/', '');
+
+            redirect('pelanggan/meja/' . $no_meja);
+            return;
+        }
+
+        // Pastikan pesanan memang milik meja ini
+        preg_match('/Meja\s+(\d+)/i', (string) $transaksi['nomor_meja'], $meja_transaksi);
+
+        if (
+            !isset($meja_transaksi[1]) ||
+            (int) $meja_transaksi[1] !== $no_meja
+        ) {
             $this->session->unset_userdata($session_key);
             delete_cookie($cookie_name, '', '/', '');
 

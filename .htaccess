@@ -1,0 +1,17 @@
+Options -Indexes
+
+# Jangan tampilkan isi folder .git ke publik
+RedirectMatch 404 /\.git
+
+# Blokir file konfigurasi/database agar tidak bisa diunduh langsung
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(sql|bak|env|log|ini)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "\.(sql|bak|env|log|ini)$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>

@@ -710,8 +710,10 @@ class Owner extends CI_Controller {
 
         if (
             $nama_menu === '' ||
+            mb_strlen($nama_menu, 'UTF-8') > 100 ||
             !is_numeric($harga) ||
             (float) $harga < 0 ||
+            (float) $harga > 2147483647 ||
             !in_array($kategori, $kategori_valid, TRUE)
         ) {
             return NULL;
@@ -817,13 +819,14 @@ class Owner extends CI_Controller {
 
         if (
             $nama === '' ||
+            mb_strlen($nama, 'UTF-8') > 100 ||
             !preg_match('/^\S{3,50}$/', $username) ||
             strlen($password) < 6 ||
             !in_array($role, $role_valid, TRUE)
         ) {
             $this->session->set_flashdata(
                 'error',
-                'Data user tidak valid. Nama wajib diisi, username 3-50 karakter tanpa spasi, password minimal 6 karakter.'
+                'Data user tidak valid. Nama wajib diisi maksimal 100 karakter, username 3-50 karakter tanpa spasi, password minimal 6 karakter.'
             );
 
             $this->session->set_flashdata('old_input', $this->input->post());
@@ -903,13 +906,14 @@ class Owner extends CI_Controller {
 
         if (
             $nama === '' ||
+            mb_strlen($nama, 'UTF-8') > 100 ||
             !preg_match('/^\S{3,50}$/', $username) ||
             ($password !== '' && strlen($password) < 6) ||
             !in_array($role, $role_valid, TRUE)
         ) {
             $this->session->set_flashdata(
                 'error',
-                'Data user tidak valid. Nama wajib diisi, username 3-50 karakter tanpa spasi, password baru minimal 6 karakter.'
+                'Data user tidak valid. Nama wajib diisi maksimal 100 karakter, username 3-50 karakter tanpa spasi, password baru minimal 6 karakter.'
             );
 
             $this->session->set_flashdata('modal_target', 'modalEditUser' . $id);
@@ -993,6 +997,19 @@ class Owner extends CI_Controller {
             $this->session->set_flashdata(
                 'error',
                 'User yang ingin dihapus tidak ditemukan.'
+            );
+            redirect('owner/users');
+            return;
+        }
+
+        $punya_transaksi = $this->db
+            ->where('id_kasir', $id)
+            ->count_all_results('transaksi');
+
+        if ($punya_transaksi > 0) {
+            $this->session->set_flashdata(
+                'error',
+                'User tidak bisa dihapus karena memiliki riwayat transaksi. Ubah hak aksesnya bila tidak lagi bertugas.'
             );
             redirect('owner/users');
             return;

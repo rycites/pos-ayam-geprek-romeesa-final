@@ -23,7 +23,26 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | a PHP script and you can easily do that on your own.
 |
 */
+// Sementara dikunci ke localhost untuk tes lokal.
+// Saat hosting, ganti dengan domain hosting atau aktifkan blok auto-detect di bawah.
 $config['base_url'] = 'http://localhost/ayam-geprek-romeesa-final/';
+
+/*
+// Auto-detect domain/folder dari request.
+$forwarded_proto = isset($_SERVER['HTTP_X_FORWARDED_PROTO'])
+    ? strtolower(trim(explode(',', $_SERVER['HTTP_X_FORWARDED_PROTO'])[0]))
+    : '';
+
+$is_https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || (isset($_SERVER['SERVER_PORT']) && (int) $_SERVER['SERVER_PORT'] === 443)
+    || $forwarded_proto === 'https';
+
+$base_url_host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'localhost';
+$base_url_path = dirname(isset($_SERVER['SCRIPT_NAME']) ? $_SERVER['SCRIPT_NAME'] : '/index.php');
+$base_url_path = rtrim(str_replace('\\', '/', $base_url_path), '/') . '/';
+
+$config['base_url'] = ($is_https ? 'https://' : 'http://') . $base_url_host . $base_url_path;
+*/
 
 /*
 |--------------------------------------------------------------------------
@@ -411,8 +430,8 @@ $config['sess_regenerate_destroy'] = FALSE;
 $config['cookie_prefix']	= '';
 $config['cookie_domain']	= '';
 $config['cookie_path']		= '/';
-$config['cookie_secure']	= FALSE;
-$config['cookie_httponly'] 	= FALSE;
+$config['cookie_secure'] = $is_https;
+$config['cookie_httponly'] = TRUE;
 $config['cookie_samesite'] 	= 'Lax';
 
 /*

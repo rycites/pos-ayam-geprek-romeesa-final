@@ -25,9 +25,7 @@ $label_kategori = [
     'topping'  => 'Topping'
 ];
 
-$host_aktif = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'localhost';
-$protokol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https://' : 'http://';
-$base_url_aktif = $protokol . $host_aktif . '/ayam-geprek-romeesa-final/';
+$base_url_aktif = base_url();
 $folder_foto_menu = 'uploads/foto_menu/';
 ?>
 <!DOCTYPE html>
@@ -500,6 +498,7 @@ $folder_foto_menu = 'uploads/foto_menu/';
                            name="nama_pelanggan"
                            class="form-control"
                            required
+                           maxlength="60"
                            autocomplete="name"
                            placeholder="Contoh: Andi">
                 </div>

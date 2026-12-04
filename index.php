@@ -1,4 +1,5 @@
 <?php
+date_default_timezone_set('Asia/Jakarta');
 error_reporting(E_ALL & ~E_DEPRECATED & ~E_NOTICE);
 /**
  * CodeIgniter
@@ -54,7 +55,8 @@ error_reporting(E_ALL & ~E_DEPRECATED & ~E_NOTICE);
  *
  * NOTE: If you change these, also change the error_reporting() code below
  */
-	define('ENVIRONMENT', isset($_SERVER['CI_ENV']) ? $_SERVER['CI_ENV'] : 'development');
+	// Default produksi. Untuk pengembangan lokal, set CI_ENV=development di Apache.
+	define('ENVIRONMENT', isset($_SERVER['CI_ENV']) ? $_SERVER['CI_ENV'] : 'production');
 
 /*
  *---------------------------------------------------------------
@@ -67,7 +69,7 @@ error_reporting(E_ALL & ~E_DEPRECATED & ~E_NOTICE);
 switch (ENVIRONMENT)
 {
     case 'development':
-        error_reporting(-1);
+        error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
         ini_set('display_errors', 1);
     break;
 
@@ -90,8 +92,6 @@ switch (ENVIRONMENT)
         exit(1);
 }
 
-// ---> TAMBAHKAN BARIS INI TEPAT DI SINI <---
-error_reporting(E_ALL & ~E_DEPRECATED & ~E_NOTICE & ~E_WARNING);
 /*
  *---------------------------------------------------------------
  * SYSTEM DIRECTORY NAME

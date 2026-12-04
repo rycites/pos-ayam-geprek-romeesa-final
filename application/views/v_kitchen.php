@@ -2,13 +2,7 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
 
 <?php
-$host_aktif = $_SERVER['HTTP_HOST'] ?? 'localhost';
-
-$protokol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-    ? 'https://'
-    : 'http://';
-
-$url_foto_dapur = $protokol . $host_aktif . '/ayam-geprek-romeesa-final/uploads/foto_menu/';
+$url_foto_dapur = base_url('uploads/foto_menu/');
 
 $total_pesanan = (isset($pesanan) && is_array($pesanan))
     ? count($pesanan)

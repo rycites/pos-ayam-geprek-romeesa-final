@@ -118,14 +118,14 @@ $kelas_role  = ['owner' => 'is-brand', 'kasir' => 'is-ok', 'dapur' => 'is-warn']
                         <div class="modal-body">
                             <div class="mb-3">
                                 <label class="form-label" for="nama_<?= $u['id']; ?>">Nama</label>
-                                <input type="text" id="nama_<?= $u['id']; ?>" name="nama" class="form-control" value="<?= html_escape($u['nama']); ?>" required>
+                                <input type="text" id="nama_<?= $u['id']; ?>" name="nama" class="form-control" value="<?= html_escape($u['nama']); ?>" maxlength="100" required>
                             </div>
 
                             <div class="mb-3">
                                 <label class="form-label" for="username_<?= $u['id']; ?>">Username</label>
                                 <input type="text" id="username_<?= $u['id']; ?>" name="username"
                                        class="form-control <?= $this->session->flashdata('error_username_' . $u['id']) ? 'is-invalid' : ''; ?>"
-                                       value="<?= html_escape($u['username']); ?>" required>
+                                       value="<?= html_escape($u['username']); ?>" maxlength="50" required>
                                 <?php if ($this->session->flashdata('error_username_' . $u['id'])): ?>
                                     <div class="invalid-feedback">
                                         <?= html_escape($this->session->flashdata('error_username_' . $u['id'])); ?>
@@ -172,7 +172,7 @@ $kelas_role  = ['owner' => 'is-brand', 'kasir' => 'is-ok', 'dapur' => 'is-warn']
                 <div class="modal-body">
                     <div class="mb-3">
                         <label class="form-label" for="nama_baru">Nama</label>
-                        <input type="text" id="nama_baru" name="nama" class="form-control" required placeholder="Contoh: Siti Karyawan"
+                        <input type="text" id="nama_baru" name="nama" class="form-control" maxlength="100" required placeholder="Contoh: Siti Karyawan"
                                value="<?= html_escape(isset($lama['nama']) ? $lama['nama'] : ''); ?>">
                     </div>
 
@@ -180,7 +180,7 @@ $kelas_role  = ['owner' => 'is-brand', 'kasir' => 'is-ok', 'dapur' => 'is-warn']
                         <label class="form-label" for="username_baru">Username</label>
                         <input type="text" id="username_baru" name="username" autocomplete="off"
                                class="form-control <?= $this->session->flashdata('error_username') ? 'is-invalid' : ''; ?>"
-                               required placeholder="Contoh: kasir2"
+                               maxlength="50" required placeholder="Contoh: kasir2"
                                value="<?= html_escape(isset($lama['username']) ? $lama['username'] : ''); ?>">
                         <?php if ($this->session->flashdata('error_username')): ?>
                             <div class="invalid-feedback"><?= html_escape($this->session->flashdata('error_username')); ?></div>

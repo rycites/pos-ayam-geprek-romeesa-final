@@ -33,19 +33,7 @@
         <?php foreach ($meja as $m) : ?>
 
             <?php
-                /*
-                 * URL QR mengikuti host yang sedang digunakan.
-                 * localhost  -> localhost
-                 * IP Laptop -> IP Laptop
-                 */
-
-                $host_aktif = isset($_SERVER['HTTP_HOST'])
-                    ? $_SERVER['HTTP_HOST']
-                    : 'localhost';
-
-                $url_tujuan = 'http://' . $host_aktif
-                    . '/ayam-geprek-romeesa-final/index.php/pelanggan/meja/'
-                    . $m->id_meja;
+                $url_tujuan = site_url('pelanggan/meja/' . $m->id_meja);
 
                 $qr_api = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data="
                     . urlencode($url_tujuan);

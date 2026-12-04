@@ -8,13 +8,7 @@ $daftar_kategori = [
     'topping' => 'Topping'
 ];
 
-// URL foto dinamis mengikuti host yang sedang digunakan
-$host_aktif = $_SERVER['HTTP_HOST'] ?? 'localhost';
-$protokol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-    ? 'https://'
-    : 'http://';
-
-$url_foto_owner = $protokol . $host_aktif . '/ayam-geprek-romeesa-final/uploads/foto_menu/';
+$url_foto_owner = base_url('uploads/foto_menu/');
 
 $jumlah_sambal = isset($jumlah_sambal) ? (int) $jumlah_sambal : 0;
 ?>
@@ -187,6 +181,7 @@ $jumlah_sambal = isset($jumlah_sambal) ? (int) $jumlah_sambal : 0;
                                     name="nama_menu"
                                     class="form-control"
                                     value="<?= html_escape($m['nama_menu']); ?>"
+                                    maxlength="100"
                                     required
                                 >
                             </div>
@@ -320,6 +315,7 @@ $jumlah_sambal = isset($jumlah_sambal) ? (int) $jumlah_sambal : 0;
                             id="nama_menu_baru"
                             name="nama_menu"
                             class="form-control"
+                            maxlength="100"
                             required
                             placeholder="Contoh: Ayam Geprek Mozzarella"
                         >

@@ -31,14 +31,7 @@ $kategori = [
 // =====================================================
 // URL FOTO MENU
 // =====================================================
-$host_aktif = $_SERVER['HTTP_HOST'] ?? 'localhost';
-
-$protokol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-    ? 'https://'
-    : 'http://';
-
-$url_foto_kasir = $protokol . $host_aktif
-    . '/ayam-geprek-romeesa-final/uploads/foto_menu/';
+$url_foto_kasir = base_url('uploads/foto_menu/');
 
 $total_menu = (isset($menu) && is_array($menu))
     ? count($menu)
@@ -660,7 +653,7 @@ $total_menu = (isset($menu) && is_array($menu))
                             name="nama_pemesan"
                             class="form-control"
                             required
-                            maxlength="100"
+                            maxlength="80"
                             placeholder="Contoh: Budi"
                             autocomplete="off"
                         >
